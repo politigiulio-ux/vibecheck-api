@@ -27,6 +27,10 @@ Backend REST service for the VibeCheck platform, built with Spring Boot.
 | Post comments / event discussion | | |
 | Report content / event | | |
 
+## Admin account
+
+No admin exists unless a password is configured. Set the `ADMIN_PASSWORD` environment variable (or the `admin-password` property), at least 8 characters, to create the `admin` user at startup. Never commit the value. An account that already exists is not promoted or changed.
+
 ## Entities Model
 
 ```mermaid
@@ -65,7 +69,7 @@ classDiagram
         title : String
         description : String
         address : String
-        dateTime : LocalDateTime
+        dateTime : Instant
         maxParticipants : Integer
         estimatedCost : BigDecimal
         created : Instant
@@ -75,12 +79,12 @@ classDiagram
     class Comment {
         id : Long
         content : String
-        createdAt : Instant
+        created : Instant
     }
 
     class Report {
         id : Long
-        createdAt : Instant
+        created : Instant
     }
 
 

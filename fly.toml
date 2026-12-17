@@ -3,8 +3,8 @@
 # See https://fly.io/docs/reference/configuration/ for information about how to use this file.
 #
 
-app = 'spring-template'
-primary_region = 'ams'
+app = 'vibecheck-api-udl'
+primary_region = 'fra'
 
 [build]
 
